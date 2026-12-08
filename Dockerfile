@@ -29,7 +29,7 @@ COPY --from=web /src/web/dist web/dist
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/hatch ./cmd/hatch
 
-FROM alpine:3.24
+FROM alpine:3.25
 # The build worker shells out to git and the Docker CLI.
 RUN apk add --no-cache ca-certificates docker-cli git \
 	&& adduser -D -H -u 10001 hatch
